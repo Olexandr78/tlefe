@@ -219,7 +219,7 @@ export function buildCityAndHighwayWorld(): CityWorldData {
 
   const roadW = 18; // real wide Soviet urban avenue (3 lanes + room for drift!)
   const hw = roadW * 0.5;
-  const hwyW = 24;
+  const hwyW = 32.64; // +36% wider highway
   const hhwy = hwyW * 0.5;
 
   const addStreetZ = (cx: number, minZ: number, maxZ: number, isHwy = false) => {
@@ -254,7 +254,7 @@ export function buildCityAndHighwayWorld(): CityWorldData {
   };
 
   // Large dark ground base beneath city (so horizon never has empty voids)
-  mb.addGroundQuad(-340, 220, -1080, 40, -0.05, [0.05, 0.06, 0.08], 0, 20);
+  mb.addGroundQuad(-420, 260, -1360, 40, -0.05, [0.05, 0.06, 0.08], 0, 20);
 
   // ===== REAL INTERCONNECTED CITY STREET GRID! =====
   // Street 1: пр. Мира (North from Courtyard: x=0, z=-48..-179)
@@ -266,7 +266,7 @@ export function buildCityAndHighwayWorld(): CityWorldData {
   // Street 4: проезд к Посту ДПС (East 90° right turn: x=-149..24, z=-300)
   addStreetX(-300, -149, 24);
   // Street 5: Wide Highway North (Tunnel + Bridge + Clear Zone + Dawn: x=12, z=-980..-291)
-  addStreetZ(12, -980, -291, true);
+  addStreetZ(12, -1228, -291, true);
 
   // Real decorative cross-street stubs so intersections look like a living city!
   mb.addGroundQuad(9, 75, -179, -161, 0, [0.08, 0.09, 0.12], 1, 6);
@@ -389,14 +389,14 @@ export function buildCityAndHighwayWorld(): CityWorldData {
   lampLights.push([12, 7.2, gz + 2]);
 
   // Highway distant lampposts along Dawn stretch
-  for (let dz = -790; dz >= -940; dz -= 34) {
+  for (let dz = -790; dz >= -1190; dz -= 34) {
     addLamppost(mb, 12 - hhwy - 0.8, dz, 1, 0, 8.5);
     addLamppost(mb, 12 + hhwy + 0.8, dz, -1, 0, 8.5);
   }
-  // Golden Sunrise Finish Arch at z = -940
-  mb.addBox(12 - hhwy - 1.2, 5.5, -940, 1.8, 11, 1.8, [0.95, 0.72, 0.22], 5);
-  mb.addBox(12 + hhwy + 1.2, 5.5, -940, 1.8, 11, 1.8, [0.95, 0.72, 0.22], 5);
-  mb.addBox(12, 10.4, -940, hwyW + 4, 1.6, 1.6, [1.0, 0.82, 0.36], 5);
+  // Golden Sunrise Finish Arch at z = -1190
+  mb.addBox(12 - hhwy - 1.2, 5.5, -1190, 1.8, 11, 1.8, [0.95, 0.72, 0.22], 5);
+  mb.addBox(12 + hhwy + 1.2, 5.5, -1190, 1.8, 11, 1.8, [0.95, 0.72, 0.22], 5);
+  mb.addBox(12, 10.4, -1190, hwyW + 4, 1.6, 1.6, [1.0, 0.82, 0.36], 5);
 
   // ===== MOVING 3D TRAFFIC SEDANS ON REAL STREETS & HIGHWAY =====
   traffic.push(
@@ -418,7 +418,7 @@ export function buildCityAndHighwayWorld(): CityWorldData {
     { x: 12, z: -465, label: 'Через тоннель с эскортом!', street: 'ТОННЕЛЬ', kind: 'tunnel' },
     { x: 12, z: -615, label: 'По мосту к зачистке!', street: 'МОСТ', kind: 'bridge' },
     { x: 12, z: -755, label: 'Шлюз зачистки тварей!', street: 'ЗОНА ЗАЧИСТКИ', kind: 'clear_zone' },
-    { x: 12, z: -940, label: 'Чистая трасса к рассвету!', street: 'РАССВЕТ', kind: 'finish' },
+    { x: 12, z: -1190, label: 'Длинная чистая трасса к рассвету!', street: 'РАССВЕТ', kind: 'finish' },
   ];
 
   return {
@@ -431,7 +431,7 @@ export function buildCityAndHighwayWorld(): CityWorldData {
     policePostPos: [12, 0, -300],
     clearGateX: 12,
     clearGateZ: -755,
-    finishZ: -940,
+    finishZ: -1190,
     startPos: [0, 0, -52],
   };
 }
