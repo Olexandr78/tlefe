@@ -38,7 +38,7 @@ interface TrafficState extends TrafficSpawn {
   nearMissed: boolean;
 }
 
-const TOTAL_ROUTE_M = 1090;
+const TOTAL_ROUTE_M = 1338;
 
 export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
   onMenu,
@@ -320,6 +320,28 @@ export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
     flameMb.addBox(0, 0, 0.35, 0.14, 0.14, 0.9, [1.0, 0.96, 0.72], 5);
     const flameMesh = world.createMesh(flameMb.toFloat32());
 
+    // Stylized M3-inspired rescue coupe (game prop).
+    const bmwMb = new MeshBuilder();
+    bmwMb.addBox(0, 0.62, 0, 4.2, 1.0, 7.6, [0.035, 0.055, 0.10], 0);
+    bmwMb.addBox(0, 1.35, -0.15, 3.25, 0.72, 3.35, [0.08, 0.13, 0.20], 0);
+    bmwMb.addBox(0, 1.02, -3.72, 3.8, 0.22, 0.18, [0.12, 0.72, 1.0], 5);
+    for (const x of [-1.72, 1.72]) {
+      bmwMb.addBox(x, 0.48, -2.45, 0.55, 0.68, 1.05, [0.018, 0.02, 0.03], 0);
+      bmwMb.addBox(x, 0.48, 2.35, 0.55, 0.68, 1.05, [0.018, 0.02, 0.03], 0);
+    }
+    const bmwMesh = world.createMesh(bmwMb.toFloat32());
+
+    // Rescue bus, larger and brightly marked.
+    const busMb = new MeshBuilder();
+    busMb.addBox(0, 1.45, 0, 5.4, 2.8, 13.2, [0.72, 0.76, 0.78], 0);
+    busMb.addBox(0, 2.05, -0.2, 5.15, 1.1, 10.8, [0.12, 0.24, 0.34], 0);
+    busMb.addBox(0, 0.65, -6.65, 5.25, 0.28, 0.22, [0.95, 0.72, 0.12], 5);
+    for (const x of [-2.0, 2.0]) {
+      busMb.addBox(x, 0.55, -4.3, 0.65, 0.72, 1.15, [0.02, 0.025, 0.03], 0);
+      busMb.addBox(x, 0.55, 4.3, 0.65, 0.72, 1.15, [0.02, 0.025, 0.03], 0);
+    }
+    const busMesh = world.createMesh(busMb.toFloat32());
+
     // Steel Quarantine Blast Door wall at z = -755 (slams down when player crosses!)
     const doorMb = new MeshBuilder();
     doorMb.addBox(0, 4.2, 0, 26, 8.4, 2.2, [0.28, 0.32, 0.36], 0);
@@ -369,6 +391,11 @@ export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
     let progressDist = 0;
     let lastZoneName = 'ПР. МИРА';
     let monsterGapM = 28;
+    let bmwRescueTriggered = false;
+    let bmwRescueAt = 0;
+    let busEscortActive = false;
+    let secondChaseTriggered = false;
+    let monstersDiverted = false;
     let blastDoorY = 12.5; // stays lifted high above highway until player clears z <= -755!
     let surgeTriggered = false;
     let shakeMag = 0;
@@ -445,7 +472,7 @@ export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
         if (boosting) nitro = Math.max(0, nitro - dt * 28);
         else nitro = Math.min(100, nitro + dt * 10);
 
-        const targetMax = keys.brake ? 28 : boosting ? 226 : keys.gas ? 182 : 148;
+        const targetMax = keys.brake ? 28 : boosting ? 226 : keys.gas ? 182 : 0;
         const accel = keys.brake ? -195 : boosting ? 125 : keys.gas ? 65 : 44;
         if (speed < targetMax) speed = Math.min(targetMax, speed + accel * dt);
         else speed = Math.max(targetMax, speed - (keys.brake ? 190 : 48) * dt);
@@ -525,7 +552,7 @@ export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
 
         // Current street/zone label
         const curZone =
-          carZ <= -755
+          carZ <= -1110
             ? 'ЧИСТАЯ ТРАССА · РАССВЕТ'
             : carZ <= -535
             ? 'ПОДВЕСНОЙ МОСТ'
@@ -625,8 +652,42 @@ export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
           }
         }
 
+        // At 36% the creatures nearly catch up; a rescue coupe arrives.
+        if (!bmwRescueTriggered && progressDist >= TOTAL_ROUTE_M * 0.36) {
+          bmwRescueTriggered = true;
+          bmwRescueAt = elapsed;
+          monsterGapM = Math.min(monsterGapM, 7);
+          horrorAudio.playRadioSquelch();
+          flashBanner(setZoneBanner, 'BMW M3 GTR: «САДИСЬ ЗА АВТОБУС — Я ИХ ОТПУГНУ!»', 4200);
+        }
+        if (bmwRescueTriggered && !monstersDiverted && elapsed - bmwRescueAt >= 2.2) {
+          monstersDiverted = true;
+          monsterGapM = 54;
+          horrorAudio.playMetalThud(0, 0.72, 0);
+          flashBanner(setZoneBanner, 'BMW ВСПЫШКАМИ ФАР ОТПУГНУЛА ТВАРЕЙ!', 3200);
+        }
+        if (bmwRescueTriggered && !busEscortActive && elapsed - bmwRescueAt >= 4.5) {
+          busEscortActive = true;
+          flashBanner(setZoneBanner, 'АВТОБУС ПОДЪЕХАЛ! ДЕРЖИ КУРС ПО МАГИСТРАЛИ!', 3400);
+        }
+
+        // A second wave catches up later; nitro makes it veer off the road.
+        if (!secondChaseTriggered && progressDist >= TOTAL_ROUTE_M * 0.72) {
+          secondChaseTriggered = true;
+          monstersDiverted = false;
+          monsterGapM = 13;
+          horrorAudio.playHorrorStinger(0.58);
+          flashBanner(setZoneBanner, 'ВТОРАЯ ПОГОНЯ! НИТРО ГОТОВО — ЖМИ ПРОБЕЛ!', 3200);
+        }
+        if (secondChaseTriggered && !monstersDiverted && boosting) {
+          monstersDiverted = true;
+          monsterGapM = 999;
+          horrorAudio.playNitroBurst();
+          flashBanner(setZoneBanner, 'НИТРО! ТВАРИ СВЕРНУЛИ С МАГИСТРАЛИ И НЕ УДЕРЖАЛИ ПОВОРОТ!', 4200);
+        }
+
         // Monster gap dynamics
-        if (policeRef.current !== 'cleared') {
+        if (policeRef.current !== 'cleared' && !monstersDiverted) {
           const monKmh = surgeTriggered
             ? 142
             : policeRef.current === 'escort'
@@ -722,7 +783,7 @@ export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
             policeHelped: policeRef.current === 'cleared' || policeRef.current === 'escort',
           });
           onWin(stats);
-        } else if (monsterGapM <= 0 && policeRef.current !== 'cleared') {
+        } else if (monsterGapM <= 0 && policeRef.current !== 'cleared' && !bmwRescueTriggered) {
           finishedRef.current = true;
           horrorAudio.stopEngine();
           horrorAudio.stopPoliceSiren();
@@ -826,7 +887,7 @@ export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
       const viewProj = mat4Multiply(proj, view);
 
       // Zone-aware atmospheric sky & fog
-      const dawn = Math.max(0, Math.min(1, (-carZ - 755) / 185));
+      const dawn = Math.max(0, Math.min(1, (-carZ - 1110) / 80));
       const inTunnel = carZ <= -395 && carZ >= -535;
       let sky: Vec3 = [0.04, 0.06, 0.11];
       let fogD = 0.000075;
@@ -910,6 +971,35 @@ export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
         }
       }
 
+      // Rescue coupe approaches from behind and then cruises alongside.
+      const rescueAge = elapsed - bmwRescueAt;
+      const rescueRightX = Math.cos(yaw);
+      const rescueRightZ = -Math.sin(yaw);
+      if (bmwRescueTriggered && rescueAge < 12) {
+        const bmwSide = -5.4;
+        const bmwBack = 10 + Math.max(0, 2.2 - rescueAge) * 7;
+        world.drawMesh(
+          bmwMesh,
+          mat4Model(
+            carX + rescueRightX * bmwSide + fwdX * bmwBack,
+            0,
+            carZ + rescueRightZ * bmwSide + fwdZ * bmwBack,
+            yaw, 0, 0
+          )
+        );
+      }
+      if (busEscortActive && !finishedRef.current) {
+        world.drawMesh(
+          busMesh,
+          mat4Model(
+            carX + rescueRightX * 8.2 + fwdX * 18,
+            0,
+            carZ + rescueRightZ * 8.2 + fwdZ * 18,
+            yaw, 0, 0
+          )
+        );
+      }
+
       // 4) Draw twin 3D Police Cruisers!
       world.drawMesh(
         strobePhase ? polBlueMesh : polRedMesh,
@@ -946,7 +1036,11 @@ export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
           world.drawSprite(
             monTex[i],
             viewProj,
-            [pt.x + offsets[i] + sway, 1.55 + Math.abs(Math.sin(tSec * 6.5 + i)) * 0.2, pt.z],
+            [
+              pt.x + offsets[i] + sway + (monstersDiverted ? (i === 1 ? 0 : (i === 0 ? -34 : 34)) : 0),
+              1.55 + Math.abs(Math.sin(tSec * 6.5 + i)) * 0.2,
+              pt.z + (monstersDiverted ? 18 : 0),
+            ],
             camRight,
             [2.1, 3.0],
             0.94,
@@ -1007,6 +1101,8 @@ export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
       world.disposeMesh(polRedMesh);
       world.disposeMesh(nitroMesh);
       world.disposeMesh(flameMesh);
+      world.disposeMesh(bmwMesh);
+      world.disposeMesh(busMesh);
       world.disposeMesh(blastDoorMesh);
       for (const m of trafficMeshes) world.disposeMesh(m);
       world.dispose();
