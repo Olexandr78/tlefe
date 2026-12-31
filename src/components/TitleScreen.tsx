@@ -27,13 +27,13 @@ export const TitleScreen: React.FC<TitleScreenProps> = ({
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center overflow-hidden bg-black">
       <img
-        src="/src/assets/images/floor_12_lobby_1798710426503.jpg"
+        src={`${import.meta.env.BASE_URL}src/assets/images/floor_12_lobby_1798710426503.jpg`}
         alt="Коридор перед дверями лифта"
         referrerPolicy="no-referrer"
         className="pointer-events-none absolute inset-0 h-full w-full scale-105 object-cover opacity-40 blur-[1px]"
       />
       <img
-        src="/src/assets/images/char_mimic_tall_1798710728951.jpg"
+        src={`${import.meta.env.BASE_URL}src/assets/images/char_mimic_tall_1798710728951.jpg`}
         alt="Тень в глубине коридора"
         referrerPolicy="no-referrer"
         className="pointer-events-none absolute bottom-0 left-1/2 h-[74vh] -translate-x-1/2 object-contain opacity-30 mix-blend-lighten"
