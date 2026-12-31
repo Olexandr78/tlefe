@@ -375,8 +375,8 @@ export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
     let carZ = cityWorld.startPos[2];
     let yaw = 0; // 0 = North (-Z), +PI/2 = LEFT/West (-X), -PI/2 = RIGHT/East (+X)
     let camYaw = 0;
-    let speed = 64; // displayed km/h
-    let topSpeed = 64;
+    let speed = 0; // stays stopped until the player presses gas
+    let topSpeed = 0;
     let steerVel = 0;
     let nitro = 100;
     let boostPrev = false;
