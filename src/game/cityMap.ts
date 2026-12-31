@@ -381,7 +381,7 @@ export function buildCityAndHighwayWorld(): CityWorldData {
   mb.addBox(12 + hhwy + 0.6, 0.9, -612, 0.5, 1.2, 155, [0.45, 0.5, 0.58], 6);
 
   // ===== REAL 3D QUARANTINE CLEAR ZONE GATE ("ЗОНА ЗАЧИСТКИ" at z = -755) =====
-  const gz = -755;
+  const gz = -1110;
   mb.addBox(12 - hhwy - 1.6, 5.2, gz, 3.2, 10.4, 3.2, [0.22, 0.26, 0.3], 0);
   mb.addBox(12 + hhwy + 1.6, 5.2, gz, 3.2, 10.4, 3.2, [0.22, 0.26, 0.3], 0);
   mb.addBox(12, 9.6, gz, hwyW + 6, 2.2, 3.0, [0.1, 0.88, 0.42], 5);
@@ -417,7 +417,7 @@ export function buildCityAndHighwayWorld(): CityWorldData {
     { x: 12, z: -300, label: 'Пост полиции! Налево на трассу', street: 'ПОСТ ДПС', kind: 'police' },
     { x: 12, z: -465, label: 'Через тоннель с эскортом!', street: 'ТОННЕЛЬ', kind: 'tunnel' },
     { x: 12, z: -615, label: 'По мосту к зачистке!', street: 'МОСТ', kind: 'bridge' },
-    { x: 12, z: -755, label: 'Шлюз зачистки тварей!', street: 'ЗОНА ЗАЧИСТКИ', kind: 'clear_zone' },
+    { x: 12, z: -1110, label: 'Шлюз зачистки тварей!', street: 'ЗОНА ЗАЧИСТКИ', kind: 'clear_zone' },
     { x: 12, z: -1190, label: 'Длинная чистая трасса к рассвету!', street: 'РАССВЕТ', kind: 'finish' },
   ];
 
@@ -430,7 +430,7 @@ export function buildCityAndHighwayWorld(): CityWorldData {
     traffic,
     policePostPos: [12, 0, -300],
     clearGateX: 12,
-    clearGateZ: -755,
+    clearGateZ: -1110,
     finishZ: -1190,
     startPos: [0, 0, -52],
   };
