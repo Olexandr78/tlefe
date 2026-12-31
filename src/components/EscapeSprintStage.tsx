@@ -57,6 +57,8 @@ export const EscapeSprintStage: React.FC<EscapeSprintStageProps> = ({
   });
   const lookYawOffsetRef = useRef(0);
   const pointerDownRef = useRef<{ x: number; yaw: number } | null>(null);
+  const lookModeRef = useRef(false);
+  const lastLookXRef = useRef<number | null>(null);
 
   const resetSprint = () => {
     setCaught(false);
@@ -373,11 +375,28 @@ export const EscapeSprintStage: React.FC<EscapeSprintStageProps> = ({
   return (
     <div
       className="fixed inset-0 z-40 overflow-hidden bg-black select-none touch-none"
+      onContextMenu={(e) => e.preventDefault()}
       onPointerDown={(e) => {
         if ((e.target as HTMLElement).closest('button')) return;
+        if (e.button === 2) {
+          e.preventDefault();
+          lookModeRef.current = !lookModeRef.current;
+          lastLookXRef.current = lookModeRef.current ? e.clientX : null;
+          pointerDownRef.current = null;
+          return;
+        }
+        if (e.button !== 0) return;
         pointerDownRef.current = { x: e.clientX, yaw: lookYawOffsetRef.current };
       }}
       onPointerMove={(e) => {
+        if (lookModeRef.current) {
+          if (lastLookXRef.current !== null) {
+            const dx = e.clientX - lastLookXRef.current;
+            lookYawOffsetRef.current = Math.max(-1.4, Math.min(1.4, lookYawOffsetRef.current - dx * 0.0045));
+          }
+          lastLookXRef.current = e.clientX;
+          return;
+        }
         if (!pointerDownRef.current) return;
         const dx = e.clientX - pointerDownRef.current.x;
         lookYawOffsetRef.current = Math.max(-1.4, Math.min(1.4, pointerDownRef.current.yaw - dx * 0.0045));
@@ -387,6 +406,10 @@ export const EscapeSprintStage: React.FC<EscapeSprintStageProps> = ({
       }}
       onPointerCancel={() => {
         pointerDownRef.current = null;
+        lastLookXRef.current = null;
+      }}
+      onPointerLeave={() => {
+        lastLookXRef.current = null;
       }}
     >
       <canvas ref={canvasRef} className="block h-full w-full" />
@@ -436,7 +459,7 @@ export const EscapeSprintStage: React.FC<EscapeSprintStageProps> = ({
         <div className="text-center text-xs font-medium text-neutral-200 drop-shadow">
           {reached
             ? 'ПРЫГАЕШЬ В ЗАВЕДЁННУЮ ВОЛГУ!'
-            : 'WASD / Стрелки — бежать в 3D · Shift — рывок · Q/E или мышь — обзор'}
+            : 'WASD / Стрелки — бежать в 3D · Shift — рывок · Q/E, ЛКМ или переключаемый ПКМ — обзор'}
         </div>
 
         {/* Real Stamina Bar */}
