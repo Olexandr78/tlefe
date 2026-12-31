@@ -1,0 +1,116 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #050607;
+    color: #e8e6e1;
+    font-family: 'Manrope', system-ui, -apple-system, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: 'Oswald', 'Manrope', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes subtleFlicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 1; }
+  49% { opacity: 0.72; }
+  51% { opacity: 0.96; }
+  74% { opacity: 0.95; }
+  75% { opacity: 0.45; }
+  76% { opacity: 1; }
+}
+
+@keyframes elevatorShaftScroll {
+  0% { background-position-y: 0px; }
+  100% { background-position-y: 280px; }
+}
+
+@keyframes scanDrift {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.animate-bulb-flicker {
+  animation: subtleFlicker 4.7s infinite;
+}
+
+.animate-shaft-down {
+  animation: elevatorShaftScroll 0.28s linear infinite;
+}
+
+.animate-shaft-up {
+  animation: elevatorShaftScroll 0.28s linear infinite reverse;
+}
+
+.elevator-door-metal-left {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    ),
+    linear-gradient(
+      115deg,
+      #101214 0%,
+      #1f2326 28%,
+      #14171a 60%,
+      #272c30 85%,
+      #0c0e10 100%
+    );
+}
+
+.elevator-door-metal-right {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      rgba(0, 0, 0, 0.03) 2px,
+      rgba(0, 0, 0, 0.03) 4px
+    ),
+    linear-gradient(
+      245deg,
+      #101214 0%,
+      #1f2326 28%,
+      #14171a 60%,
+      #272c30 85%,
+      #0c0e10 100%
+    );
+}
+
+.brushed-panel-steel {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.025) 0px,
+      rgba(255, 255, 255, 0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #1b1e21 0%, #121417 55%, #0b0d0f 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bulb-flicker,
+  .animate-shaft-down,
+  .animate-shaft-up {
+    animation: none !important;
+  }
+}

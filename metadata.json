@@ -1,0 +1,6 @@
+{
+  "name": "Последний Лифт",
+  "description": "Психологический хоррор от первого лица с динамическим освещением, бинауральным звуком и неожиданными сюжетными поворотами на каждом этаже.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
