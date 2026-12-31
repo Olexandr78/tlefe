@@ -24,37 +24,37 @@ export interface CharacterAsset {
 export const CHARACTERS: Record<CharacterKey, CharacterAsset> = {
   worker: {
     key: 'worker',
-    src: '/src/assets/images/char_human_worker_1798710727142.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/char_human_worker_1798710727142.jpg`,
     keyThreshold: 0.045,
     label: 'Сотрудник с портфелем',
   },
   girl: {
     key: 'girl',
-    src: '/src/assets/images/char_human_girl_1798710727029.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/char_human_girl_1798710727029.jpg`,
     keyThreshold: 0.045,
     label: 'Жительница дома',
   },
   guard: {
     key: 'guard',
-    src: '/src/assets/images/char_human_guard_1798710729713.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/char_human_guard_1798710729713.jpg`,
     keyThreshold: 0.045,
     label: 'Ночной охранник',
   },
   mimic_tall: {
     key: 'mimic_tall',
-    src: '/src/assets/images/char_mimic_tall_1798710728951.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/char_mimic_tall_1798710728951.jpg`,
     keyThreshold: 0.05,
     label: 'Длинный двойник',
   },
   mimic_photo: {
     key: 'mimic_photo',
-    src: '/src/assets/images/char_mimic_photo_1798710728618.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/char_mimic_photo_1798710728618.jpg`,
     keyThreshold: 0.135,
     label: 'Двойник с фото-маской',
   },
   mimic_hands: {
     key: 'mimic_hands',
-    src: '/src/assets/images/char_mimic_hands_1798710729261.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/char_mimic_hands_1798710729261.jpg`,
     keyThreshold: 0.055,
     label: 'Тень с лишними руками',
   },
@@ -69,32 +69,32 @@ export interface FloorBackground {
 export const BACKGROUNDS: Record<FloorAtmosphereMode, FloorBackground> = {
   lobby: {
     mode: 'lobby',
-    src: '/src/assets/images/floor_12_lobby_1798710426503.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/floor_12_lobby_1798710426503.jpg`,
     label: 'Офисный коридор',
   },
   archive: {
     mode: 'archive',
-    src: '/src/assets/images/floor_07_archive_1798710427003.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/floor_07_archive_1798710427003.jpg`,
     label: 'Архив кассет',
   },
   garage: {
     mode: 'garage',
-    src: '/src/assets/images/floor_04_garage_1798710429611.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/floor_04_garage_1798710429611.jpg`,
     label: 'Затопленный уровень',
   },
   mirrors: {
     mode: 'mirrors',
-    src: '/src/assets/images/floor_01_mirrors_1798710427932.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/floor_01_mirrors_1798710427932.jpg`,
     label: 'Больничное крыло',
   },
   machinery: {
     mode: 'machinery',
-    src: '/src/assets/images/floor_b3_machinery_1798710428081.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/floor_b3_machinery_1798710428081.jpg`,
     label: 'Технический этаж',
   },
   void: {
     mode: 'void',
-    src: '/src/assets/images/floor_void_finale_1798710428671.jpg',
+    src: `${import.meta.env.BASE_URL}src/assets/images/floor_void_finale_1798710428671.jpg`,
     label: 'Нижний переход',
   },
 };
