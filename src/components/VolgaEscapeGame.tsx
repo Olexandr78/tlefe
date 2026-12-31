@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Volume2, VolumeX, RotateCcw, ArrowLeft, ArrowRight, Flame, Radio, ArrowDown } from 'lucide-react';
+import { Volume2, VolumeX, RotateCcw, ArrowLeft, ArrowRight, Flame, Radio, ArrowDown, ArrowUp } from 'lucide-react';
 import { horrorAudio } from '../engine/horrorAudio';
 import {
   WebGL3DWorld,
@@ -1080,6 +1080,11 @@ export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
           fxCtx.fillStyle = `rgba(56,189,248,${nitroFlash * 0.24})`;
           fxCtx.fillRect(0, 0, w, h);
         }
+        // Brief game-only headlight flashes from the rescue coupe.
+        if (bmwRescueTriggered && rescueAge < 4 && Math.sin(tSec * 13) > 0.55) {
+          fxCtx.fillStyle = 'rgba(220,240,255,0.10)';
+          fxCtx.fillRect(0, 0, w, h);
+        }
         if (lightning > 0.05) {
           fxCtx.fillStyle = `rgba(225,238,255,${lightning * 0.3})`;
           fxCtx.fillRect(0, 0, w, h);
@@ -1348,12 +1353,22 @@ export const VolgaEscapeGame: React.FC<VolgaEscapeGameProps> = ({
             </span>
           </div>
           <div className="hidden text-center text-[10px] text-neutral-400 sm:block">
-            A/D — руль · S — тормоз · Пробел/Shift — НИТРО · R — рация ДПС
+            W — газ · A/D — руль · S — тормоз · Пробел/Shift — НИТРО · R — рация ДПС
           </div>
         </div>
 
         {/* Right Touch Controls */}
         <div className="pointer-events-auto flex items-center gap-2 sm:hidden">
+          <button
+            type="button"
+            onPointerDown={() => (keysRef.current.gas = true)}
+            onPointerUp={() => (keysRef.current.gas = false)}
+            onPointerLeave={() => (keysRef.current.gas = false)}
+            className="flex h-12 w-12 items-center justify-center rounded-md border border-emerald-400/60 bg-emerald-950/65 text-emerald-200 active:bg-emerald-600/50"
+            aria-label="Газ"
+          >
+            <ArrowUp className="h-5 w-5" />
+          </button>
           <button
             type="button"
             onPointerDown={() => (keysRef.current.brake = true)}
